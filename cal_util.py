@@ -117,13 +117,18 @@ def _readCalibrationMatchingOptics(cal_path, optics):
 
 def getCalibrationsDir(working_dir):
     """
-    get calibrations directory relative to the working_dir
+    get calibrations directory and session name from the working_dir.
+    The calibrations directory is the environment variable XLPP_TEM_CAL_PATH
+    if it is set, otherwise 'calibrations' next to the working_dir.
+    The session name is always the last part of the working_dir.
     """
     root_dir, session_name = os.path.split(working_dir)
     if not session_name:
         root_dir, session_name = os.path.split(root_dir)
 
-    cal_dir = os.path.join(root_dir,'calibrations')
+    cal_dir = os.environ.get('XLPP_TEM_CAL_PATH')
+    if not cal_dir:
+        cal_dir = os.path.join(root_dir,'calibrations')
     return cal_dir, session_name
 
 def solveTransform(scope_changes, observed_shifts):
